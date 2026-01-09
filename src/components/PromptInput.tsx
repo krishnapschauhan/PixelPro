@@ -19,21 +19,26 @@ export const PromptInput = ({ value, onChange, disabled }: PromptInputProps) => 
       <label className="block text-sm font-medium text-foreground">
         Describe your UI component
       </label>
+
       <Textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="e.g., A modern login form with email and password fields, social login buttons, and a forgot password link..."
-        className="min-h-[140px] resize-none bg-input border-border focus:border-primary focus:ring-primary/20 placeholder:text-muted-foreground/60 font-sans"
+        className="min-h-[160px] sm:min-h-[140px] resize-none bg-input border-border focus:border-primary focus:ring-primary/20 placeholder:text-muted-foreground/60 font-sans text-sm sm:text-base"
         disabled={disabled}
       />
+
       <div className="flex flex-wrap gap-2">
-        <span className="text-xs text-muted-foreground">Try:</span>
+        <span className="text-xs text-muted-foreground self-center">
+          Try:
+        </span>
+
         {examplePrompts.map((prompt, index) => (
           <button
             key={index}
             onClick={() => onChange(prompt)}
             disabled={disabled}
-            className="text-xs px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors disabled:opacity-50"
+            className="min-h-[44px] px-3 py-2 text-xs rounded-md bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors disabled:opacity-50 text-left whitespace-normal"
           >
             {prompt}
           </button>

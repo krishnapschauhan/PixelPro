@@ -26,18 +26,20 @@ export const FrameworkSelector = ({ value, onChange, disabled }: FrameworkSelect
       <label className="block text-sm font-medium text-foreground">
         Select Framework
       </label>
+
       <Select value={value} onValueChange={onChange} disabled={disabled}>
-        <SelectTrigger className="w-full bg-input border-border focus:border-primary focus:ring-primary/20">
+        <SelectTrigger className="w-full min-h-[44px] bg-input border-border focus:border-primary focus:ring-primary/20">
           <SelectValue placeholder="Choose a framework" />
         </SelectTrigger>
+
         <SelectContent className="bg-popover border-border">
           {frameworks.map((framework) => (
             <SelectItem
               key={framework.value}
               value={framework.value}
-              className="focus:bg-secondary cursor-pointer"
+              className="min-h-[44px] cursor-pointer focus:bg-secondary"
             >
-              <div className="flex flex-col items-start">
+              <div className="flex flex-col items-start whitespace-normal">
                 <span className="font-medium">{framework.label}</span>
                 <span className="text-xs text-muted-foreground">
                   {framework.description}
